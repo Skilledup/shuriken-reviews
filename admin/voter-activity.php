@@ -261,13 +261,13 @@ $tendency_icons = array(
         </div>
         <div class="shuriken-stat-card small">
             <div class="stat-content">
-                <h4><?php echo esc_html($analytics->format_time_ago($stats->first_vote)); ?></h4>
+                <h4><?php echo esc_html($stats->first_vote ? $analytics->format_time_ago($stats->first_vote) : __('N/A', 'shuriken-reviews')); ?></h4>
                 <p><?php esc_html_e('First Vote', 'shuriken-reviews'); ?></p>
             </div>
         </div>
         <div class="shuriken-stat-card small">
             <div class="stat-content">
-                <h4><?php echo esc_html($analytics->format_time_ago($stats->last_vote)); ?></h4>
+                <h4><?php echo esc_html($stats->last_vote ? $analytics->format_time_ago($stats->last_vote) : __('N/A', 'shuriken-reviews')); ?></h4>
                 <p><?php esc_html_e('Last Vote', 'shuriken-reviews'); ?></p>
             </div>
         </div>
