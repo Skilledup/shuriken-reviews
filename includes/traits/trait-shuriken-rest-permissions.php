@@ -21,10 +21,10 @@ trait Shuriken_REST_Permissions {
     /**
      * Check if user can edit posts
      *
-     * @param WP_REST_Request $request The request object (optional).
+     * @param WP_REST_Request|null $request The request object (optional).
      * @return bool
      */
-    public function can_edit_posts(\WP_REST_Request $request = null): bool {
+    public function can_edit_posts(?\WP_REST_Request $request = null): bool {
         return current_user_can('edit_posts');
     }
 
@@ -34,10 +34,10 @@ trait Shuriken_REST_Permissions {
      * Filterable via `shuriken_rest_manage_capability` to allow editors/authors on multi-author sites.
      * Default requires `manage_options` (administrator).
      *
-     * @param WP_REST_Request $request The request object (optional).
+     * @param WP_REST_Request|null $request The request object (optional).
      * @return bool
      */
-    public function can_manage_options(\WP_REST_Request $request = null): bool {
+    public function can_manage_options(?\WP_REST_Request $request = null): bool {
         $stored = get_option('shuriken_rest_write_capability', 'manage_options');
         if ($stored === 'custom') {
             $stored = get_option('shuriken_rest_write_capability_custom', '') ?: 'manage_options';
